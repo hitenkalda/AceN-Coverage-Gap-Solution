@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --ink-900: #0f1a2b;
+  --slate-700: #334155;
+  --slate-200: #e2e8f0;
+  --canvas: #f7f9fc;
+  --surface: #ffffff;
+  --signal-blue: #2563eb;
+  --coverage-green: #0f9d6c;
+  --gap-amber: #d97706;
+  --overlap-red: #dc2626;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink-900);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Focus rings — accessibility checklist (UI/UX §5) */
+*:focus-visible {
+  outline: 2px solid var(--signal-blue);
+  outline-offset: 2px;
+}
+
+/* Leaflet control-room look: keep the basemap quiet so the mosaic pops */
+.leaflet-container {
+  background: #eef2f7;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Zone polygon fade used for the staggered regeneration "wow" moment.
+   Zones are mounted progressively (40ms apart); each eases its color in. */
+@keyframes zoneIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.zone-path {
+  animation: zoneIn 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.transition-fast {
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 200ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zone-path { animation: none !important; }
+  .animate-fade-in-up { animation: none !important; }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
