@@ -13,7 +13,7 @@ const ROLE_ROUTES: Record<string, string> = {
 };
 
 export default function Landing() {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const router = useRouter();
   const [branches, setBranches] = useState<BranchSummary[] | null>(null);
   const [error, setError] = useState(false);

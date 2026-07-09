@@ -49,7 +49,7 @@ export default function Dashboard({ branch }: { branch: BranchSummary }) {
         if (!alive) return;
         setOfficers(today.officers);
         setApproved(today.status === "approved");
-      } catch (e) {
+      } catch {
         toast(`Failed to load branch data`, "error");
       } finally {
         if (alive) setLoading(false);
@@ -255,6 +255,7 @@ export default function Dashboard({ branch }: { branch: BranchSummary }) {
 }
 
 // Backend uses gap_zones (before-after) vs gap_zones_remaining (generate) — unify.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function normalize(m: any): NormMetrics {
   return {
     coverage_pct: m.coverage_pct,

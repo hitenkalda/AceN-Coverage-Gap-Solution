@@ -32,7 +32,7 @@ function visitBadge(status: string | null) {
 
 export default function MyDayView({ officerId }: Props) {
   const toast = useToast();
-  const { user, signOut } = useAuth();
+  const { signOut } = useAuth();
   const router = useRouter();
   const [data, setData] = useState<MyDayResponse | null>(null);
   const [loading, setLoading] = useState(true);

@@ -89,12 +89,12 @@ export default function MetricsPanel({
   view: "before" | "after";
 }) {
   const cur = view === "before" ? before : after;
-  if (!cur) return null;
+  const covDisplay = useCountUp(cur?.coverage_pct ?? 0);
+  const overlapDisplay = useCountUp(cur?.overlap_incidents ?? 0, 0);
+  const gapDisplay = useCountUp(cur?.gap_zones ?? 0, 0);
+  const avgDisplay = useCountUp(cur?.avg_visits_per_officer ?? 0);
 
-  const covDisplay = useCountUp(cur.coverage_pct);
-  const overlapDisplay = useCountUp(cur.overlap_incidents, 0);
-  const gapDisplay = useCountUp(cur.gap_zones, 0);
-  const avgDisplay = useCountUp(cur.avg_visits_per_officer);
+  if (!cur) return null;
 
   const covColor = tierColor(tierForPct(cur.coverage_pct));
 
