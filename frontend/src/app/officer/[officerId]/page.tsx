@@ -60,7 +60,7 @@ export default function OfficerPage() {
                 ← Back
               </a>
               <button
-                onClick={() => { signOut(); router.push("/"); }}
+                onClick={() => { signOut(); router.push("/signin"); }}
                 className="rounded border border-white/20 px-2.5 py-1 text-xs font-medium text-slate-200 transition-fast hover:bg-white/10"
               >
                 Sign Out

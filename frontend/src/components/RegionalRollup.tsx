@@ -44,7 +44,7 @@ export default function RegionalRollup({ data }: { data: RegionSummary }) {
           <div className="flex items-center gap-3">
             <span className="text-xs text-slate-200">{user?.name ?? "Guest"}</span>
             <button
-              onClick={() => { signOut(); router.push("/"); }}
+              onClick={() => { signOut(); router.push("/signin"); }}
               className="rounded border border-white/20 px-2.5 py-1 text-xs font-medium text-slate-200 transition-fast hover:bg-white/10"
             >
               Sign Out

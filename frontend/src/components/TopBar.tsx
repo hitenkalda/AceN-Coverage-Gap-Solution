@@ -17,7 +17,7 @@ export default function TopBar({ branchName, date, officerCount, loading, onRege
 
   const handleSignOut = () => {
     signOut();
-    router.push("/");
+    router.push("/signin");
   };
 
   return (

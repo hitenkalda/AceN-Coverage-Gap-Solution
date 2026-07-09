@@ -82,28 +82,7 @@ export default function SignIn() {
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-200 pt-4">
-          <div className="text-[10px] font-medium uppercase tracking-wide text-slate-700">
-            Demo accounts
-          </div>
-          <div className="mt-2 space-y-1.5 text-xs text-slate-700">
-            <div>
-              <span className="font-medium">Branch Manager:</span>{" "}
-              <span className="font-mono">branch.manager@coveriq.com</span>
-            </div>
-            <div>
-              <span className="font-medium">Sales Officer:</span>{" "}
-              <span className="font-mono">sales.officer@coveriq.com</span>
-            </div>
-            <div>
-              <span className="font-medium">Regional Manager:</span>{" "}
-              <span className="font-mono">regional@coveriq.com</span>
-            </div>
-            <div className="mt-2 text-[10px] text-slate-400">
-              All accounts use same password. Ask the dev.
-            </div>
-          </div>
-        </div>
+
       </div>
     </main>
   );
