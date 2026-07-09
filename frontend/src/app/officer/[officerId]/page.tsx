@@ -1,13 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { api, type Officer } from "@/lib/api";
 import { ToastProvider } from "@/components/Toast";
+import { useAuth } from "@/lib/auth";
 import MyDayView from "@/components/MyDayView";
 
 export default function OfficerPage() {
   const params = useParams();
   const officerId = params.officerId as string;
+  const { signOut } = useAuth();
+  const router = useRouter();
   const [officers, setOfficers] = useState<Officer[] | null>(null);
   const [selected, setSelected] = useState<string>(officerId);
   const [loadingOfficers, setLoadingOfficers] = useState(false);
@@ -52,12 +55,17 @@ export default function OfficerPage() {
               <div className="font-display text-lg font-semibold tracking-tight">CoverIQ</div>
               <div className="text-xs text-slate-200">Select Officer</div>
             </div>
-            <a
-              href="/"
-              className="text-xs text-slate-200 hover:text-white hover:underline"
-            >
-              ← Back
-            </a>
+            <div className="flex items-center gap-3">
+              <a href="/" className="text-xs text-slate-200 hover:text-white hover:underline">
+                ← Back
+              </a>
+              <button
+                onClick={() => { signOut(); router.push("/"); }}
+                className="rounded border border-white/20 px-2.5 py-1 text-xs font-medium text-slate-200 transition-fast hover:bg-white/10"
+              >
+                Sign Out
+              </button>
+            </div>
           </header>
           <div className="mx-auto max-w-md px-4 py-6">
             <label className="block text-sm font-medium text-ink-900">

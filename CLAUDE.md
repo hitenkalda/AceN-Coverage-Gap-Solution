@@ -52,7 +52,8 @@ These appeared in an earlier, much longer-timeline planning doc and are explicit
 - [x] Phase 3 — Frontend Shell + Map (`frontend/` Next.js 14 + Tailwind; design tokens in `tailwind.config.ts`; typed API client `lib/api.ts`. Landing `/`, dashboard `/branch/[branchId]`. CoverageMap: Positron tiles, leaflet.heat "before", **Voronoi Zone Mosaic** "after" (`lib/voronoi.ts`, d3-delaunay) with 40ms staggered reveal. dnd-kit reassign + Adjusted pill + Approve Bar all wired to real API. Verified before→after→drag→approve in headless Chrome. Run: `npm run dev` in frontend/. NEXT_PUBLIC_API_BASE defaults to :8000.)
 - [x] Phase 4 — Dashboard Panels + Officer "My Day" View
 - [x] Phase 5 — Regional Rollup + EONET (optional)
-- [ ] Phase 6 — Recording, Assumptions Doc, Submission
+- [x] Phase 6 — Sign-in/Sign-out (hardcoded credentials, role-based redirect)
+- [ ] Phase 7 — Recording, Assumptions Doc, Submission
 
 ## One more thing
 If I ask you to "just build the whole thing," push back gently and suggest we still go phase-by-phase — this repo's plan was written specifically to avoid the failure mode of an impressive-looking but non-functional demo under time pressure.

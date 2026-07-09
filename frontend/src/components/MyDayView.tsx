@@ -1,8 +1,10 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { api, type MyDayResponse, type Task } from "@/lib/api";
 import { useToast } from "@/components/Toast";
 import { zoneColor, priorityColor, priorityLabel } from "@/lib/colors";
+import { useAuth } from "@/lib/auth";
 
 interface Props {
   officerId: string;
@@ -30,6 +32,8 @@ function visitBadge(status: string | null) {
 
 export default function MyDayView({ officerId }: Props) {
   const toast = useToast();
+  const { user, signOut } = useAuth();
+  const router = useRouter();
   const [data, setData] = useState<MyDayResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -92,7 +96,24 @@ export default function MyDayView({ officerId }: Props) {
   if (!data || data.total === 0) {
     return (
       <div className="flex min-h-screen flex-col bg-canvas">
-        <MyDayHeader officerName={data?.officer_name ?? "Officer"} date={data?.date ?? ""} completed={0} total={0} />
+        <div className="flex items-center justify-between bg-ink-900 px-4 py-3 text-white">
+          <div>
+            <div className="font-display text-lg font-semibold tracking-tight">My Day</div>
+            <div className="text-xs text-slate-200">{data?.officer_name ?? "Officer"}</div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="text-right">
+              <div className="font-mono text-sm font-medium">0 of 0 complete</div>
+              <div className="text-xs text-slate-200">{data?.date ?? ""}</div>
+            </div>
+            <button
+              onClick={() => { signOut(); router.push("/"); }}
+              className="rounded border border-white/20 px-2.5 py-1 text-xs font-medium text-slate-200 transition-fast hover:bg-white/10"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
           <span className="text-3xl text-slate-700">📋</span>
           <div className="font-display text-lg font-semibold text-ink-900">
@@ -111,12 +132,26 @@ export default function MyDayView({ officerId }: Props) {
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas">
-      <MyDayHeader
-        officerName={data.officer_name}
-        date={data.date}
-        completed={data.completed}
-        total={data.total}
-      />
+      <div className="flex items-center justify-between bg-ink-900 px-4 py-3 text-white">
+        <div>
+          <div className="font-display text-lg font-semibold tracking-tight">My Day</div>
+          <div className="text-xs text-slate-200">{data.officer_name}</div>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="text-right">
+            <div className="font-mono text-sm font-medium">
+              {data.completed} of {data.total} complete
+            </div>
+            <div className="text-xs text-slate-200">{data.date}</div>
+          </div>
+          <button
+            onClick={() => { signOut(); router.push("/"); }}
+            className="rounded border border-white/20 px-2.5 py-1 text-xs font-medium text-slate-200 transition-fast hover:bg-white/10"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
 
       {/* progress bar */}
       <div className="mx-4 mt-3 mb-1">
@@ -269,29 +304,4 @@ export default function MyDayView({ officerId }: Props) {
   );
 }
 
-function MyDayHeader({
-  officerName,
-  date,
-  completed,
-  total,
-}: {
-  officerName: string;
-  date: string;
-  completed: number;
-  total: number;
-}) {
-  return (
-    <header className="flex items-center justify-between bg-ink-900 px-4 py-3 text-white">
-      <div>
-        <div className="font-display text-lg font-semibold tracking-tight">My Day</div>
-        <div className="text-xs text-slate-200">{officerName}</div>
-      </div>
-      <div className="text-right">
-        <div className="font-mono text-sm font-medium">
-          {completed} of {total} complete
-        </div>
-        <div className="text-xs text-slate-200">{date}</div>
-      </div>
-    </header>
-  );
-}
+

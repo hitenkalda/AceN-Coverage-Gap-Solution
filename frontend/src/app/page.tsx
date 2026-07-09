@@ -1,15 +1,65 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { api, type BranchSummary } from "@/lib/api";
 import { tierColor, tierLabel } from "@/lib/colors";
 
-export const dynamic = "force-dynamic"; // always fetch fresh (demo)
+const ROLE_ROUTES: Record<string, string> = {
+  manager: "/branch/BR-001",
+  officer: "/officer/001-OF-001",
+  regional: "/regions",
+};
 
-export default async function Landing() {
-  let branches;
-  try {
-    branches = await api.branches();
-  } catch {
-    return <ApiDown />;
+export default function Landing() {
+  const { user, signOut } = useAuth();
+  const router = useRouter();
+  const [branches, setBranches] = useState<BranchSummary[] | null>(null);
+  const [error, setError] = useState(false);
+
+  // Authenticated users get redirected to their role page
+  useEffect(() => {
+    if (!user) return;
+    const dest = ROLE_ROUTES[user.role];
+    if (dest) router.replace(dest);
+  }, [user, router]);
+
+  useEffect(() => {
+    api
+      .branches()
+      .then(setBranches)
+      .catch(() => setError(true));
+  }, []);
+
+  // Show nothing while checking auth or fetching
+  if (user || !branches) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-canvas">
+        <div className="flex items-center gap-2 text-sm text-slate-700">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-signal" />
+          {user ? "Redirecting…" : "Loading…"}
+        </div>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-canvas px-8">
+        <div className="max-w-md rounded border border-slate-200 bg-surface p-6 text-center shadow-card">
+          <div className="font-display text-lg font-semibold text-ink-900">
+            Backend not reachable
+          </div>
+          <p className="mt-2 text-sm text-slate-700">
+            Start the API first:
+            <code className="mt-2 block rounded bg-canvas p-2 font-mono text-xs">
+              uvicorn backend.main:app --port 8000
+            </code>
+          </p>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -21,8 +71,8 @@ export default async function Landing() {
             <span className="text-sm text-slate-200">Field Coverage Intelligence</span>
           </div>
           <nav className="flex items-center gap-4 text-sm">
-            <Link href="/regions" className="font-medium text-slate-200 transition-fast hover:text-white">
-              Regional Rollup
+            <Link href="/signin" className="font-medium text-slate-200 transition-fast hover:text-white">
+              Sign In
             </Link>
           </nav>
         </div>
@@ -41,7 +91,7 @@ export default async function Landing() {
           {branches.map((b) => (
             <Link
               key={b.branch_id}
-              href={`/branch/${b.branch_id}`}
+              href="/signin"
               className="group block rounded border border-slate-200 bg-surface p-5 shadow-card transition-fast hover:border-signal"
             >
               <div className="flex items-start justify-between">
@@ -90,24 +140,6 @@ export default async function Landing() {
             </Link>
           ))}
         </div>
-      </div>
-    </main>
-  );
-}
-
-function ApiDown() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-canvas px-8">
-      <div className="max-w-md rounded border border-slate-200 bg-surface p-6 text-center shadow-card">
-        <div className="font-display text-lg font-semibold text-ink-900">
-          Backend not reachable
-        </div>
-        <p className="mt-2 text-sm text-slate-700">
-          Start the API first:
-          <code className="mt-2 block rounded bg-canvas p-2 font-mono text-xs">
-            uvicorn backend.main:app --port 8000
-          </code>
-        </p>
       </div>
     </main>
   );

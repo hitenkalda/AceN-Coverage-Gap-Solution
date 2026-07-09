@@ -5,13 +5,17 @@ import {
   LineChart, Line,
 } from "recharts";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { RegionSummary } from "@/lib/api";
 import { tierColor } from "@/lib/colors";
+import { useAuth } from "@/lib/auth";
 
 const chipClass =
   "inline-block rounded px-1.5 py-0.5 font-mono text-[11px] font-medium";
 
 export default function RegionalRollup({ data }: { data: RegionSummary }) {
+  const { user, signOut } = useAuth();
+  const router = useRouter();
   const chartData = data.branches.map((b) => ({
     name: b.city,
     "Before": Number(b.coverage_before_pct.toFixed(1)),
@@ -30,11 +34,22 @@ export default function RegionalRollup({ data }: { data: RegionSummary }) {
   return (
     <main className="min-h-screen bg-canvas">
       <header className="bg-ink-900 px-8 py-5 text-white">
-        <div className="mx-auto flex max-w-6xl items-baseline gap-3">
-          <Link href="/" className="font-display text-xl font-semibold tracking-tight hover:text-blue-200">
-            CoverIQ
-          </Link>
-          <span className="text-sm text-slate-200">Regional Rollup</span>
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
+          <div className="flex items-baseline gap-3">
+            <Link href="/" className="font-display text-xl font-semibold tracking-tight hover:text-blue-200">
+              CoverIQ
+            </Link>
+            <span className="text-sm text-slate-200">Regional Rollup</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-slate-200">{user?.name ?? "Guest"}</span>
+            <button
+              onClick={() => { signOut(); router.push("/"); }}
+              className="rounded border border-white/20 px-2.5 py-1 text-xs font-medium text-slate-200 transition-fast hover:bg-white/10"
+            >
+              Sign Out
+            </button>
+          </div>
         </div>
       </header>
 
